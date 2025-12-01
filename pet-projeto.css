@@ -1,0 +1,459 @@
+/* ==================== RESET ==================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Inter", sans-serif;
+  background: #ffffff;
+  color: #222;
+}
+/* ===== MENU MOBILE LATERAL ===== */
+.mobile-menu {
+  position: fixed;
+  top: 0;
+  right: -280px; /* escondido */
+  width: 280px;
+  height: 100vh;
+  background: white;
+  box-shadow: -4px 0 15px rgba(0,0,0,0.2);
+  padding: 20px;
+  transition: 0.4s;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+}
+
+.mobile-menu ul {
+  list-style: none;
+  padding: 0;
+  margin-top: 40px;
+}
+
+.mobile-menu ul li {
+  margin: 18px 0;
+}
+
+.mobile-menu ul li a {
+  text-decoration: none;
+  color: #333;
+  font-size: 18px;
+  font-weight: 500;
+}
+
+.fechar-mobile {
+  align-self: flex-end;
+  background: none;
+  border: none;
+  font-size: 28px;
+  cursor: pointer;
+  color: #333;
+}
+
+/* Ícone do menu visível somente no mobile */
+.menu-icon {
+  display: none;
+}
+
+@media (max-width: 850px) {
+  nav.menu {
+    display: none; /* esconde menu normal */
+  }
+
+  .menu-icon {
+    display: block;
+    font-size: 32px;
+    cursor: pointer;
+    color: #333;
+  }
+}
+
+/* quando ativado */
+.mobile-menu.ativo {
+  right: 0;
+}
+
+
+/* ==================== VARIÁVEIS ==================== */
+:root {
+  --preto: #000;
+  --verde: #0b5b36;
+  --verde-escuro: #09492b;
+  --laranja: #38a35c;
+  --cinza: #eee;
+  --branco: #fff;
+
+  --shadow: 0 4px 15px rgba(0,0,0,0.25);
+}
+
+/* ==================== HEADER ==================== */
+
+header {
+  width: 100%;
+  background: var(--preto);
+  padding: 18px 0;
+  position: fixed;
+  top: 0;
+  z-index: 999;
+  box-shadow: var(--shadow);
+}
+
+.header-container {
+  width: 90%;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--laranja);
+}
+
+/* MENU */
+.menu_horizontal{
+  height:55px;
+}
+
+.menu_vertical{
+  height:180px;
+}
+
+.menu ul{
+  display: flex;
+  gap: 25px;
+  list-style: none;
+}
+
+.menu ul li a {
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 600;
+  transition: .3s;
+}
+
+.menu ul li a:hover {
+  color: var(--laranja);
+}
+
+/* Ícone mobile */
+.menu-icon {
+  display: none;
+  font-size: 28px;
+  color: #fff;
+  cursor: pointer;
+}
+
+/* Checkbox para controle */
+#menu-toggle {
+  display: none;
+}
+
+#menu-toggle:checked ~ .menu {
+  display: block;
+}
+
+/* ==================== HERO ==================== */
+.hero {
+  margin-top: 90px;
+  height: 80vh;
+  background: url("Fotospet/logo\ jpg.jpeg") center/cover fixed no-repeat;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.hero-content h1 {
+  color: white;
+  font-size: 3rem;
+  text-shadow: 0 4px 20px black;
+}
+
+.hero-content p {
+  color: #eee;
+  font-size: 1.3rem;
+  margin: 20px 0;
+}
+
+/* BOTÕES */
+.btn-primary,
+.btn-secondary {
+  display: inline-block;
+  padding: 12px 26px;
+  border-radius: 10px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: .3s;
+}
+
+.btn-primary {
+  background: var(--verde);
+  color: white;
+}
+
+.btn-primary:hover {
+  background: var(--verde-escuro);
+}
+
+.btn-secondary {
+  background: var(--laranja);
+  color: white;
+}
+
+.btn-secondary:hover {
+  background: #e0662f;
+}
+
+/* ==================== SEÇÕES ==================== */
+.section {
+  padding: 70px 6%;
+  background: #ffffff;
+}
+
+.light {
+  background: #ffffff;
+}
+
+.section h2 {
+  text-align: center;
+  margin-bottom: 30px;
+  font-size: 2rem;
+}
+
+/* GRID */
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 35px;
+}
+
+/* ==================== CARDS ==================== */
+
+.card,
+.produto-card,
+.equipe-card,
+.dep-card {
+  background: #fff;
+  border-radius: 15px;
+  padding: 20px;
+  text-align: center;
+  box-shadow: var(--shadow);
+  transition: .3s;
+  transform-style: preserve-3d;
+}
+
+.card:hover,
+.produto-card:hover,
+.equipe-card:hover,
+.dep-card:hover {
+  transform: translateY(-8px) rotateX(3deg);
+}
+
+/* ==================== PRODUTOS ==================== */
+
+.produto-card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+.preco {
+  margin-top: 10px;
+  font-weight: 700;
+  color: var(--verde);
+}
+
+/* ==================== CARROSSEL ==================== */
+
+.carousel {
+  width: 100%;
+  overflow: hidden;
+}
+
+.carousel-track {
+  display: flex;
+  gap: 20px;
+  animation: slide 40s linear infinite;
+}
+
+.carousel img {
+  width: 280px;
+  height: 200px;
+  border-radius: 12px;
+  object-fit: cover;
+}
+
+@keyframes slide {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-60%); }
+}
+
+/* ==================== GALERIA ==================== */
+.galeria-grid {
+  columns: 4;
+  gap: 15px;
+}
+
+.galeria-grid img {
+  width: 100%;
+  margin-bottom: 15px;
+  border-radius: 10px;
+  transition: .3s;
+}
+
+.galeria-grid img:hover {
+  transform: scale(1.05);
+}
+
+/* ==================== EQUIPE ==================== */
+
+.equipe-card img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+/* ==================== DEPOIMENTOS ==================== */
+
+.depoimentos {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+}
+
+.dep-card {
+  width: 280px;
+}
+
+.dep-card p {
+  font-size: 1rem;
+}
+
+/* ==================== CONTATO ==================== */
+
+.contato-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+}
+
+form input,
+form textarea {
+  width: 100%;
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+  margin-bottom: 12px;
+}
+
+textarea {
+  height: 140px;
+  resize: none;
+}
+
+/* ==================== MODAIS (LOGIN, CADASTRO, CARRINHO) ==================== */
+
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.8);
+  backdrop-filter: blur(4px);
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+
+.modal:target {
+  display: flex;
+}
+
+.modal-box {
+  background: white;
+  padding: 40px;
+  width: 340px;
+  border-radius: 14px;
+  text-align: center;
+}
+
+.modal-box input {
+  width: 100%;
+  padding: 14px;
+  border-radius: 10px;
+  border: 1px solid #aaa;
+  margin: 10px 0;
+}
+
+/* ==================== FOOTER ==================== */
+
+footer {
+  background: #000;
+  color: white;
+  text-align: center;
+  padding: 18px;
+}
+
+/* ==================== RESPONSIVIDADE ==================== */
+
+@media (max-width: 900px) {
+  .grid-3 {
+    grid-template-columns: 1fr 1fr;
+  }
+  .galeria-grid {
+    columns: 2;
+  }
+}
+
+@media (max-width: 600px) {
+
+  .menu {
+    position: absolute;
+    top: 73px;
+    background: #000;
+    width: 30%;
+    margin-left: 65%;
+    padding: 20px;
+    flex-direction: column;
+    text-align: center;
+    border-radius: 0px 0px 8px 8px;
+    visibility: hidden;
+    height: 0px;
+  }
+
+  .menu ul{
+    display: block;
+  }
+
+  .menu-icon {
+    display: block;
+  }
+
+  .grid-3 {
+    grid-template-columns: 1fr;
+  }
+
+  .contato-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .galeria-grid {
+    columns: 1;
+  }
+
+  .hero-content h1 {
+    font-size: 2rem;
+  }
+}
+
+
